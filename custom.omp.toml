@@ -7,51 +7,42 @@ type = 'prompt'
 alignment = 'left'
 newline = true
 
-# [[blocks.segments]]
-# type = 'os'
-# style = 'plain'
-# background = 'transparent'
-# template = '{{ .Icon }} '
+[[blocks.segments]]
+type = 'session'
+style = 'plain'
+background = 'transparent'
+foreground = '#81a1c1'
+template = '{{ .UserName }}@'
 
 [[blocks.segments]]
 type = 'session'
-style = 'powerline'
+style = 'plain'
 background = 'transparent'
-foreground = 'white'
-template = "{{ .UserName }}@"
-
-[[blocks.segments]]
-type = 'session'
-style = 'powerline'
-background = 'transparent'
-foreground = '#9a3b3b'
-template = "{{ .HostName }}"
+foreground = '#bf616a'
+template = '{{ .HostName }} '
 
 [[blocks.segments]]
 type = 'path'
-style = 'powerline'
+style = 'plain'
 background = 'transparent'
-foreground = '#6a9fb5'
-template = "[{{ .Path }}]"
+foreground = '#81a1c1'
+template = '[{{ .Path }}] '
 
 [blocks.segments.options]
 style = 'full'
 
 [[blocks.segments]]
-type = "git"
-style = "powerline"
-powerline_symbol = "\uE0B0"
-foreground = "#95ffa4"
-# background = "#2b3440"
-background = "transparent"
+type = 'git'
+style = 'plain'
+background = 'transparent'
+foreground = '#88c0d0'
 foreground_templates = [
-  "{{ if or (.Working.Changed) (.Staging.Changed) }}#FFD866{{ end }}",
-  "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#FFCC80{{ end }}",
-  "{{ if gt .Ahead 0 }}#B388FF{{ end }}",
-  "{{ if gt .Behind 0 }}#B388FB{{ end }}"
+  '{{ if or (.Working.Changed) (.Staging.Changed) }}#ebcb8b{{ end }}',
+  '{{ if and (gt .Ahead 0) (gt .Behind 0) }}#d08770{{ end }}',
+  '{{ if gt .Ahead 0 }}#b48ead{{ end }}',
+  '{{ if gt .Behind 0 }}#b48ead{{ end }}'
 ]
-template = " {{ .UpstreamIcon }}{{ .HEAD }}{{ if .BranchStatus }} <#B388FF>{{ .BranchStatus }}</>{{ end }}{{ if .Working.Changed }} <#FF9E64>\uF044 {{ .Working.String }}</>{{ end }}{{ if .Staging.Changed }} <#95ffa4>\uF046 {{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }} <#7AA2F7>\uEB4B {{ .StashCount }}</>{{ end }} "
-
+template = '{{ if .UpstreamIcon }}{{ .UpstreamIcon }}  {{ end }}{{ .HEAD }}{{ if .BranchStatus }} <#b48ead>{{ .BranchStatus }}</>{{ end }}{{ if .Working.Changed }} <#d08770>*{{ .Working.String }}</>{{ end }}{{ if .Staging.Changed }} <#a3be8c>+{{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }} <#81a1c1>⚑{{ .StashCount }}</>{{ end }}'
 
 [blocks.segments.options]
 branch_icon = ''
@@ -69,8 +60,8 @@ overflow = 'break'
 type = 'python'
 style = 'plain'
 background = 'transparent'
-foreground = '#FFE873'
-template = '{{ if .Venv }}Activate ({{ .Venv }}){{ end }}'
+foreground = '#ebcb8b'
+template = '{{ if .Venv }}({{ .Venv }}){{ end }}'
 
 [blocks.segments.options]
 display_mode = 'environment'
@@ -83,7 +74,7 @@ overflow = 'hidden'
 [[blocks.segments]]
 type = 'executiontime'
 style = 'plain'
-foreground = '#E5C07B'
+foreground = '#6c7689'
 background = 'transparent'
 template = '{{ .FormattedMs }}'
 
@@ -99,16 +90,16 @@ newline = true
 type = 'text'
 style = 'plain'
 background = 'transparent'
-foreground_templates = ['{{ if gt .Code 0 }}#9a3b3b{{ else }}#90a959{{ end }}']
+foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#a3be8c{{ end }}']
 template = '$'
+
+[secondary_prompt]
+foreground = '#a3be8c'
+background = 'transparent'
+template = '$$ '
 
 [transient_prompt]
 background = 'transparent'
-foreground_templates = ['{{ if gt .Code 0 }}#9a3b3b{{ else }}#90a959{{ end }}']
-template = '>> '
+foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#a3be8c{{ end }}']
+template = '<#81a1c1>{{ .Folder }}</> >> '
 
-[secondary_prompt]
-foreground = '#90a959'
-background = 'transparent'
-# multiline_keepprompt = true
-template = '$$ '
