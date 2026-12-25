@@ -90,11 +90,11 @@ newline = true
 type = 'text'
 style = 'plain'
 background = 'transparent'
-foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#a3be8c{{ end }}']
+foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#90a959{{ end }}']
 template = '$'
 
 [secondary_prompt]
-foreground = '#a3be8c'
+foreground = '#90a959'
 background = 'transparent'
 template = '$$ '
 
