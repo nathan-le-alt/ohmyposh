@@ -11,21 +11,21 @@ newline = true
 type = 'session'
 style = 'plain'
 background = 'transparent'
-foreground = '#81a1c1'
+foreground = '#d8dee9'
 template = '{{ .UserName }}@'
 
 [[blocks.segments]]
 type = 'session'
 style = 'plain'
 background = 'transparent'
-foreground = '#bf616a'
+foreground = '#828482'
 template = '{{ .HostName }} '
 
 [[blocks.segments]]
 type = 'path'
 style = 'plain'
 background = 'transparent'
-foreground = '#81a1c1'
+foreground = '#eceff4'
 template = '[{{ .Path }}] '
 
 [blocks.segments.options]
@@ -35,7 +35,7 @@ style = 'full'
 type = 'git'
 style = 'plain'
 background = 'transparent'
-foreground = '#88c0d0'
+foreground = '#d8dee9'
 foreground_templates = [
   '{{ if or (.Working.Changed) (.Staging.Changed) }}#ebcb8b{{ end }}',
   '{{ if and (gt .Ahead 0) (gt .Behind 0) }}#d08770{{ end }}',
@@ -60,7 +60,7 @@ overflow = 'break'
 type = 'python'
 style = 'plain'
 background = 'transparent'
-foreground = '#ebcb8b'
+foreground = '#828482'
 template = '{{ if .Venv }}({{ .Venv }}){{ end }}'
 
 [blocks.segments.options]
@@ -74,7 +74,7 @@ overflow = 'hidden'
 [[blocks.segments]]
 type = 'executiontime'
 style = 'plain'
-foreground = '#6c7689'
+foreground = '#616e88'
 background = 'transparent'
 template = '{{ .FormattedMs }}'
 
@@ -90,16 +90,15 @@ newline = true
 type = 'text'
 style = 'plain'
 background = 'transparent'
-foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#90a959{{ end }}']
+foreground_templates = ['{{ if gt .Code 0 }}#828482{{ else }}#eceff4{{ end }}']
 template = '$'
 
 [secondary_prompt]
-foreground = '#90a959'
+foreground = '#d8dee9'
 background = 'transparent'
 template = '$$ '
 
 [transient_prompt]
 background = 'transparent'
-foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#a3be8c{{ end }}']
-template = '<#81a1c1>[{{ .Folder }}]</> >> '
-
+foreground_templates = ['{{ if gt .Code 0 }}#828482{{ else }}#d8dee9{{ end }}']
+template = '<#eceff4>[{{ .Folder }}]</> >> '
