@@ -90,7 +90,7 @@ newline = true
 type = 'text'
 style = 'plain'
 background = 'transparent'
-foreground_templates = ['{{ if gt .Code 0 }}#828482{{ else }}#eceff4{{ end }}']
+foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#eceff4{{ end }}']
 template = '$'
 
 [secondary_prompt]
@@ -100,5 +100,5 @@ template = '$$ '
 
 [transient_prompt]
 background = 'transparent'
-foreground_templates = ['{{ if gt .Code 0 }}#828482{{ else }}#d8dee9{{ end }}']
+foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#d8dee9{{ end }}']
 template = '<#eceff4>[{{ .Folder }}]</> >> '
