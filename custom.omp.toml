@@ -101,5 +101,5 @@ template = '$$ '
 [transient_prompt]
 background = 'transparent'
 foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#a3be8c{{ end }}']
-template = '<#81a1c1>{{ .Folder }}</> >> '
+template = '<#81a1c1>[{{ .Folder }}]</> >> '
 
