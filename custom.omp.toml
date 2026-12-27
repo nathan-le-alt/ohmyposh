@@ -11,7 +11,7 @@ newline = true
 type = 'session'
 style = 'plain'
 background = 'transparent'
-foreground = '#d8dee9'
+foreground = '#eceff4'
 template = '{{ .UserName }}@'
 
 [[blocks.segments]]
@@ -35,7 +35,7 @@ style = 'full'
 type = 'git'
 style = 'plain'
 background = 'transparent'
-foreground = '#d8dee9'
+foreground = '#eceff4'
 foreground_templates = [
   '{{ if or (.Working.Changed) (.Staging.Changed) }}#ebcb8b{{ end }}',
   '{{ if and (gt .Ahead 0) (gt .Behind 0) }}#d08770{{ end }}',
