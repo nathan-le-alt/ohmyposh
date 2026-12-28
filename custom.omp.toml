@@ -60,8 +60,8 @@ overflow = 'break'
 type = 'python'
 style = 'plain'
 background = 'transparent'
-foreground = '#828482'
-template = '{{ if .Venv }}({{ .Venv }}){{ end }}'
+foreground = '#eceff4'
+template = '{{ if .Venv }}(.venv){{ end }}'
 
 [blocks.segments.options]
 display_mode = 'environment'
