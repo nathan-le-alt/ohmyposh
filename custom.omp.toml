@@ -31,7 +31,14 @@ type = 'session'
 style = 'plain'
 background = 'transparent'
 foreground = '#828482'
-template = '{{ .HostName }})'
+template = '{{ .HostName }}'
+
+[[blocks.segments]]
+type = 'text'
+style = 'plain'
+background = 'transparent'
+foreground = '#eceff4'
+template = ') - '
 
 [[blocks.segments]]
 type = 'path'
