@@ -10,7 +10,6 @@ newline = true
 [[blocks.segments]]
 type = 'os'
 style = 'plain'
-background = 'transparent'
 foreground = '#eceff4'
 template = '({{ if .WSL }}wsl{{ else }}{{ .Icon }}{{ end }}:'
 
@@ -22,53 +21,35 @@ template = '({{ if .WSL }}wsl{{ else }}{{ .Icon }}{{ end }}:'
 [[blocks.segments]]
 type = 'session'
 style = 'plain'
-background = 'transparent'
 foreground = '#eceff4'
-template = '{{ .UserName }}@'
-
-[[blocks.segments]]
-type = 'session'
-style = 'plain'
-background = 'transparent'
-foreground = '#828482'
-template = '{{ .HostName }}'
-
-[[blocks.segments]]
-type = 'text'
-style = 'plain'
-background = 'transparent'
-foreground = '#eceff4'
-template = ') - '
+template = '{{ .UserName }}@<#828482>{{ .HostName }}</>) - '
 
 [[blocks.segments]]
 type = 'path'
 style = 'plain'
-background = 'transparent'
 foreground = '#eceff4'
 template = '[{{ .Path }}] '
 
-[blocks.segments.options]
-style = 'full'
+  [blocks.segments.options]
+  style = 'full'
 
 [[blocks.segments]]
 type = 'git'
 style = 'plain'
-background = 'transparent'
 foreground = '#eceff4'
 foreground_templates = [
   '{{ if or (.Working.Changed) (.Staging.Changed) }}#ebcb8b{{ end }}',
   '{{ if and (gt .Ahead 0) (gt .Behind 0) }}#d08770{{ end }}',
-  '{{ if gt .Ahead 0 }}#b48ead{{ end }}',
-  '{{ if gt .Behind 0 }}#b48ead{{ end }}'
+  '{{ if or (gt .Ahead 0) (gt .Behind 0) }}#b48ead{{ end }}'
 ]
 template = '{{ if .UpstreamIcon }}{{ .UpstreamIcon }}  {{ end }}{{ .HEAD }}{{ if .BranchStatus }} <#b48ead>{{ .BranchStatus }}</>{{ end }}{{ if .Working.Changed }} <#d08770>*{{ .Working.String }}</>{{ end }}{{ if .Staging.Changed }} <#a3be8c>+{{ .Staging.String }}</>{{ end }}{{ if gt .StashCount 0 }} <#81a1c1>⚑{{ .StashCount }}</>{{ end }}'
 
-[blocks.segments.options]
-branch_icon = ''
-commit_icon = '@'
-fetch_status = true
-fetch_upstream_icon = true
-fetch_stash_count = true
+  [blocks.segments.options]
+  branch_icon = ''
+  commit_icon = '@'
+  fetch_status = true
+  fetch_upstream_icon = true
+  fetch_stash_count = true
 
 [[blocks]]
 type = 'prompt'
@@ -78,13 +59,12 @@ overflow = 'break'
 [[blocks.segments]]
 type = 'python'
 style = 'plain'
-background = 'transparent'
 foreground = '#eceff4'
 template = '{{ if .Venv }}(.venv){{ end }}'
 
-[blocks.segments.options]
-display_mode = 'environment'
-fetch_virtual_env = true
+  [blocks.segments.options]
+  display_mode = 'environment'
+  fetch_virtual_env = true
 
 [[blocks]]
 type = 'rprompt'
@@ -94,11 +74,10 @@ overflow = 'hidden'
 type = 'executiontime'
 style = 'plain'
 foreground = '#616e88'
-background = 'transparent'
 template = '{{ .FormattedMs }}'
 
-[blocks.segments.options]
-threshold = 100
+  [blocks.segments.options]
+  threshold = 100
 
 [[blocks]]
 type = 'prompt'
@@ -108,16 +87,13 @@ newline = true
 [[blocks.segments]]
 type = 'text'
 style = 'plain'
-background = 'transparent'
 foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#eceff4{{ end }}']
 template = '$'
 
 [secondary_prompt]
 foreground = '#d8dee9'
-background = 'transparent'
 template = '$$ '
 
 [transient_prompt]
-background = 'transparent'
 foreground_templates = ['{{ if gt .Code 0 }}#bf616a{{ else }}#d8dee9{{ end }}']
 template = '<#eceff4>[{{ .Folder }}]</> >> '
