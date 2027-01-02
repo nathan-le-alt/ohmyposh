@@ -8,6 +8,18 @@ alignment = 'left'
 newline = true
 
 [[blocks.segments]]
+type = 'os'
+style = 'plain'
+background = 'transparent'
+foreground = '#eceff4'
+template = '({{ if .WSL }}wsl{{ else }}{{ .Icon }}{{ end }}:'
+
+  [blocks.segments.options]
+  windows = 'windows'
+  kali = 'kali'
+  linux = 'linux'
+
+[[blocks.segments]]
 type = 'session'
 style = 'plain'
 background = 'transparent'
@@ -19,7 +31,7 @@ type = 'session'
 style = 'plain'
 background = 'transparent'
 foreground = '#828482'
-template = '{{ .HostName }} '
+template = '{{ .HostName }})'
 
 [[blocks.segments]]
 type = 'path'
